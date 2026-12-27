@@ -51,19 +51,10 @@ erDiagram
 2. Under **Transform data > Edit parameters**, set `DataFolder` to your local `data` folder, ending with a backslash.
 3. Select **Refresh**.
 
-## Rebuild and check the data
-
-```
-python scripts/prepare_data.py <raw csv folder> data
-python tests/verify_kpis.py
-```
-
-`verify_kpis.py` recalculates the key figures without Power BI, so they can be compared with the measures.
-
 ## Data source
 
 [Contoso Data Generator V2](https://github.com/sql-bi/Contoso-Data-Generator-V2-Data) by SQLBI, MIT license (`data/DATA_LICENSE.txt`). Customer names and addresses were removed.
 
 ## Use of AI
 
-I built this project with the help of an AI assistant (Claude), which I used for data preparation, data modeling, DAX measures, report design and documentation, with the right prompts i was able to build this project efficiently.
+I built this project with the help of an AI assistant (Claude) for data preparation, data modeling, DAX measures, report design and documentation. Clear, targeted prompts helped me work efficiently.
