@@ -66,4 +66,4 @@ python tests/verify_kpis.py
 
 ## Use of AI
 
-An AI assistant, Claude, was used to build the data preparation, the model, the measures and the report, and to draft the documentation.
+I built this project with the help of an AI assistant (Claude), which I used for data preparation, data modeling, DAX measures, report design and documentation, with the right prompts i was able to build this project efficiently.
