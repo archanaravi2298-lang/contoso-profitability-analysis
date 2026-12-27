@@ -1,0 +1,23 @@
+/// Disconnected slicer table: the year to compare against.
+table 'Base Year'
+	lineageTag: 923d1071-12ed-571e-baca-617b1baf19b5
+
+	column 'Base Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0cdd20f4-8431-5003-a436-4056d83c79cc
+		summarizeBy: none
+		sourceColumn: Base Year
+
+		annotation SummarizationSetBy = User
+
+	partition 'Base Year' = m
+		mode: import
+		source =
+				let
+				    Years = Table.FromList({2016..2025}, Splitter.SplitByNothing(), type table [Base Year = Int64.Type])
+				in
+				    Years
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,75 @@
+StoreKey,Store,Channel,Store Country
+10,Australian Capital Territory,Store,Australia
+20,Northern Territory,Store,Australia
+30,South Australia,Store,Australia
+35,South Australia,Store,Australia
+40,Tasmania,Store,Australia
+50,Victoria,Store,Australia
+60,Western Australia,Store,Australia
+70,New Brunswick,Store,Canada
+72,New Brunswick,Store,Canada
+74,New Brunswick,Store,Canada
+80,Newfoundland and Labrador,Store,Canada
+90,Northwest Territories,Store,Canada
+100,Nunavut,Store,Canada
+110,Yukon,Store,Canada
+120,Basse-Normandie,Store,France
+130,Corse,Store,France
+140,Franche-Comté,Store,France
+150,La Réunion,Store,France
+160,Limousin,Store,France
+170,Martinique,Store,France
+180,Mayotte,Store,France
+190,Berlin,Store,Germany
+200,Brandenburg,Store,Germany
+210,Freie Hansestadt Bremen,Store,Germany
+220,Freistaat Thüringen,Store,Germany
+230,Hamburg,Store,Germany
+240,Hessen,Store,Germany
+250,Mecklenburg-Vorpommern,Store,Germany
+255,Mecklenburg-Vorpommern,Store,Germany
+260,Saarland,Store,Germany
+270,Sachsen-Anhalt,Store,Germany
+280,Caltanissetta,Store,Italy
+290,Enna,Store,Italy
+300,Pesaro,Store,Italy
+310,Drenthe,Store,Netherlands
+320,Flevoland,Store,Netherlands
+330,Friesland,Store,Netherlands
+340,Groningen,Store,Netherlands
+350,Zeeland,Store,Netherlands
+360,Armagh,Store,United Kingdom
+370,Ayrshire,Store,United Kingdom
+380,Belfast,Store,United Kingdom
+390,Blaenau Gwent,Store,United Kingdom
+400,Dungannon and South Tyrone,Store,United Kingdom
+410,Fermanagh,Store,United Kingdom
+420,North Down,Store,United Kingdom
+430,Alaska,Store,United States
+440,Arkansas,Store,United States
+450,Connecticut,Store,United States
+460,Delaware,Store,United States
+465,Delaware,Store,United States
+470,Hawaii,Store,United States
+480,Idaho,Store,United States
+490,Iowa,Store,United States
+500,Kansas,Store,United States
+510,Maine,Store,United States
+520,Mississippi,Store,United States
+530,Montana,Store,United States
+540,Nebraska,Store,United States
+550,Nevada,Store,United States
+560,New Hampshire,Store,United States
+570,New Mexico,Store,United States
+580,North Dakota,Store,United States
+585,North Dakota,Store,United States
+590,Oregon,Store,United States
+600,Rhode Island,Store,United States
+605,Rhode Island,Store,United States
+610,South Carolina,Store,United States
+620,South Dakota,Store,United States
+630,Utah,Store,United States
+650,Washington DC,Store,United States
+660,West Virginia,Store,United States
+670,Wyoming,Store,United States
+999999,Online store,Online,Online

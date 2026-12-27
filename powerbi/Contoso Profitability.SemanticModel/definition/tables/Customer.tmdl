@@ -1,0 +1,80 @@
+/// Customer dimension: customers with at least one order, without names or addresses.
+table Customer
+	lineageTag: b84a9c89-7a97-500a-93dc-ee9bb4273040
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: e4723032-f47f-5ac8-8d75-95d71e3c6bab
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = User
+
+	column Gender
+		dataType: string
+		lineageTag: 2922b067-7da6-58f4-a5f4-cc4a6b603297
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = User
+
+	column 'Age Group'
+		dataType: string
+		lineageTag: 911542a0-ccfc-53dd-829e-e1bef16d015f
+		summarizeBy: none
+		sourceColumn: Age Group
+
+		annotation SummarizationSetBy = User
+
+	column Country
+		dataType: string
+		lineageTag: 7f9814b8-1a63-5943-8f0c-4a86675ef3cd
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = User
+
+	column Continent
+		dataType: string
+		lineageTag: 23f18000-cdf6-5322-912a-964ebbed996c
+		dataCategory: Continent
+		summarizeBy: none
+		sourceColumn: Continent
+
+		annotation SummarizationSetBy = User
+
+	/// Date of the first order ever; drives the new vs. returning logic.
+	column 'First Order Date' = CALCULATE(MIN(Sales[Order Date]))
+		formatString: yyyy-mm-dd
+		lineageTag: ce259e34-28c3-528c-9781-4636f84ef706
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition Customer = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Customer.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    // en-US keeps decimals and dates correct on any PC language setting
+				    Typed = Table.TransformColumnTypes(
+				        Headers,
+				        {
+				            {"CustomerKey", Int64.Type},
+				            {"Gender", type text},
+				            {"Age Group", type text},
+				            {"Country", type text},
+				            {"Continent", type text}
+				        },
+				        "en-US"
+				    )
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

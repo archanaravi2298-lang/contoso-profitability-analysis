@@ -1,0 +1,436 @@
+/// All measures, grouped in display folders.
+table _Measures
+	lineageTag: 50694682-ccbd-56c0-88ba-b2d6b5f68529
+
+	/// Sales after discount.
+	measure Revenue = SUMX(Sales, Sales[Quantity] * Sales[Net Price])
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 1 Core
+		lineageTag: 9737b2b3-c87e-58fc-8731-2038f982ea92
+
+	/// Product cost of the units sold.
+	measure Cost = SUMX(Sales, Sales[Quantity] * Sales[Unit Cost])
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 1 Core
+		lineageTag: d7df8146-6e9c-5065-b4a3-3f43e3a33dad
+
+	/// Revenue minus product cost.
+	measure 'Gross Profit' = [Revenue] - [Cost]
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 1 Core
+		lineageTag: 2fc5cbc1-9376-500a-88b3-100629668e8d
+
+	/// Gross profit as a share of revenue.
+	measure 'Gross Margin %' = DIVIDE([Gross Profit], [Revenue])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1 Core
+		lineageTag: cd4d0bc3-60db-5351-82c8-e1bf46cf5bed
+
+	/// Revenue before discount.
+	measure 'List Revenue' = SUMX(Sales, Sales[Quantity] * Sales[List Price])
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 1 Core
+		lineageTag: 5c2fd1ce-a44b-5b68-a553-6007af34ac17
+
+	/// Revenue given away as discount.
+	measure 'Discount Amount' = [List Revenue] - [Revenue]
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 1 Core
+		lineageTag: 89697922-5b83-5b22-87fd-2932a1e6d72d
+
+	/// Discount as a share of list revenue.
+	measure 'Discount %' = DIVIDE([Discount Amount], [List Revenue])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1 Core
+		lineageTag: 53a07d94-20d7-5a77-8aab-029d3f2017b6
+
+	/// Units sold.
+	measure Units = SUM(Sales[Quantity])
+		formatString: #,0
+		displayFolder: 1 Core
+		lineageTag: 5395492c-1aa2-5d93-8190-1cdb20bbba00
+
+	/// Number of distinct orders.
+	measure Orders = DISTINCTCOUNT(Sales[Order Key])
+		formatString: #,0
+		displayFolder: 1 Core
+		lineageTag: 90623e71-c4b7-5c17-9a87-246c2f8cd119
+
+	/// Revenue per order.
+	measure 'Average Order Value' = DIVIDE([Revenue], [Orders])
+		formatString: \$#,0.00
+		displayFolder: 1 Core
+		lineageTag: 7a9851c6-33ac-5e4b-92b0-a9c215896136
+
+	/// Revenue by delivery date, through the inactive relationship.
+	measure 'Revenue by Delivery Date' = CALCULATE([Revenue], USERELATIONSHIP(Sales[Delivery Date], 'Date'[Date]))
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 1 Core
+		lineageTag: 79a02a46-dccc-5ad8-a887-0bb8bd5a8024
+
+	/// Number of products in the range.
+	measure 'Product Count' = COUNTROWS('Product')
+		formatString: #,0
+		displayFolder: 1 Core
+		lineageTag: 1d7c971e-e0d6-59a2-b155-f14cae30b34e
+
+	/// Revenue in the same period of the prior year.
+	measure 'Revenue PY' = IF(NOT ISBLANK([Revenue]), CALCULATE([Revenue], SAMEPERIODLASTYEAR('Date'[Date])))
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 2 Prior year
+		lineageTag: 2c251765-8cb0-5d44-8dd3-3d6d4941aaf7
+
+	/// Revenue growth vs. the prior year. Blank if there is no prior year.
+	measure 'Revenue YoY %' = DIVIDE([Revenue] - [Revenue PY], [Revenue PY])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Prior year
+		lineageTag: d06c2092-6a45-5a2a-a509-fa6050393b53
+
+	/// Gross profit in the same period of the prior year.
+	measure 'Gross Profit PY' = IF(NOT ISBLANK([Revenue]), CALCULATE([Gross Profit], SAMEPERIODLASTYEAR('Date'[Date])))
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 2 Prior year
+		lineageTag: 6e8eb633-7f91-5ab9-bd00-6e1ac2155041
+
+	/// Gross profit growth vs. the prior year.
+	measure 'Gross Profit YoY %' = DIVIDE([Gross Profit] - [Gross Profit PY], [Gross Profit PY])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Prior year
+		lineageTag: 1b0c746e-e144-5927-bc29-4cd94ded5803
+
+	/// Revenue from 1 January to the last visible date.
+	measure 'Revenue YTD' = TOTALYTD([Revenue], 'Date'[Date])
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 2 Prior year
+		lineageTag: 81c6b172-86cc-599c-9fc4-74454d413611
+
+	/// Gross Margin % in the same period of the prior year.
+	measure 'Gross Margin % PY' = IF(NOT ISBLANK([Revenue]), CALCULATE([Gross Margin %], SAMEPERIODLASTYEAR('Date'[Date])))
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Prior year
+		lineageTag: 87f7704d-f9e9-5568-b24b-ad0002bc8950
+
+	/// New Customers in the same period of the prior year.
+	measure 'New Customers PY' = IF(NOT ISBLANK([Revenue]), CALCULATE([New Customers], SAMEPERIODLASTYEAR('Date'[Date])))
+		formatString: #,0
+		displayFolder: 2 Prior year
+		lineageTag: 53133a5b-633c-5cad-9294-8ffc7da47e21
+
+	/// Average Order Value in the same period of the prior year.
+	measure 'Average Order Value PY' = IF(NOT ISBLANK([Revenue]), CALCULATE([Average Order Value], SAMEPERIODLASTYEAR('Date'[Date])))
+		formatString: \$#,0.00
+		displayFolder: 2 Prior year
+		lineageTag: 8f869957-f5e6-5fef-845c-3be29cbb68d4
+
+	/// Customers with at least one order in the period.
+	measure Customers = DISTINCTCOUNT(Sales[CustomerKey])
+		formatString: #,0
+		displayFolder: 3 Customers
+		lineageTag: 1e085d10-d6f6-5254-a454-756cd5ff3e48
+
+	/// Customers whose first order ever is in the period.
+	measure 'New Customers' =
+			VAR FirstDay = MIN('Date'[Date])
+			VAR LastDay = MAX('Date'[Date])
+			RETURN
+			    CALCULATE(
+			        [Customers],
+			        KEEPFILTERS(Customer[First Order Date] >= FirstDay && Customer[First Order Date] <= LastDay)
+			    )
+		formatString: #,0
+		displayFolder: 3 Customers
+		lineageTag: a1b4ce28-116c-5f11-bc2c-ffce252ae0d5
+
+	/// Revenue from customers whose first order ever is in the period.
+	measure 'New Customer Revenue' =
+			VAR FirstDay = MIN('Date'[Date])
+			VAR LastDay = MAX('Date'[Date])
+			RETURN
+			    CALCULATE(
+			        [Revenue],
+			        KEEPFILTERS(Customer[First Order Date] >= FirstDay && Customer[First Order Date] <= LastDay)
+			    )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 3 Customers
+		lineageTag: 11d271d0-8f4d-56cb-953a-f7dbfd2eba69
+
+	/// Revenue from customers who first ordered before the period.
+	measure 'Returning Customer Revenue' = [Revenue] - [New Customer Revenue]
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 3 Customers
+		lineageTag: da20dd78-9c78-591b-a494-f6cc72151f27
+
+	/// Share of revenue from new customers.
+	measure 'New Customer Revenue %' = DIVIDE([New Customer Revenue], [Revenue])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3 Customers
+		lineageTag: cec51039-0cad-56b8-81ed-fb507718f0d5
+
+	/// Revenue per active customer.
+	measure 'Revenue per Customer' = DIVIDE([Revenue], [Customers])
+		formatString: \$#,0.00
+		displayFolder: 3 Customers
+		lineageTag: 2ee85035-f8cd-5db1-929a-cc6d47c6bf5f
+
+	/// Year picked in the Base Year slicer; without a pick, the year before the selected one.
+	measure 'Selected Base Year' = SELECTEDVALUE('Base Year'[Base Year], MAX('Date'[Year]) - 1)
+		formatString: 0
+		displayFolder: 4 Base year comparison
+		lineageTag: 59b9ecda-3c4f-5cbe-8d73-b32546c7e872
+
+	/// Revenue in the base year.
+	measure 'Base Revenue' =
+			VAR CompareYear = [Selected Base Year]
+			RETURN
+			    CALCULATE([Revenue], REMOVEFILTERS('Date'), 'Date'[Year] = CompareYear)
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 4 Base year comparison
+		lineageTag: 087c34c8-7318-545e-adc1-6c8964342e16
+
+	/// Units in the base year.
+	measure 'Base Units' =
+			VAR CompareYear = [Selected Base Year]
+			RETURN
+			    CALCULATE([Units], REMOVEFILTERS('Date'), 'Date'[Year] = CompareYear)
+		formatString: #,0
+		displayFolder: 4 Base year comparison
+		lineageTag: 47aea9dd-8f61-5608-b089-7ed9a284c388
+
+	/// New Customer Revenue in the base year.
+	measure 'Base New Customer Revenue' =
+			VAR CompareYear = [Selected Base Year]
+			RETURN
+			    CALCULATE([New Customer Revenue], REMOVEFILTERS('Date'), 'Date'[Year] = CompareYear)
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 4 Base year comparison
+		lineageTag: ad1d5c7f-2a16-5b4f-9260-5f1e1c444b98
+
+	/// Revenue minus base-year revenue.
+	measure 'Revenue Change' = [Revenue] - [Base Revenue]
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 4 Base year comparison
+		lineageTag: f38241cc-cca6-5002-9e86-8051e786a4e6
+
+	/// Revenue change as a share of base-year revenue.
+	measure 'Revenue Change %' = DIVIDE([Revenue Change], [Base Revenue])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 4 Base year comparison
+		lineageTag: ded6b829-b356-513a-8ef8-6d7eaafb8ac3
+
+	/// Change in revenue from new customers.
+	measure 'New Customer Revenue Change' = [New Customer Revenue] - [Base New Customer Revenue]
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 4 Base year comparison
+		lineageTag: 64233043-40dc-5eda-854d-8ad994d45213
+
+	/// Change in revenue from returning customers.
+	measure 'Returning Customer Revenue Change' = [Revenue Change] - [New Customer Revenue Change]
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 4 Base year comparison
+		lineageTag: ffb62726-fab7-50ff-9144-8c7a24ba3745
+
+	/// Value of each step in the customer waterfall; the steps add up to current revenue.
+	measure 'Customer Bridge Value' =
+			SWITCH(
+			    SELECTEDVALUE('Customer Bridge'[Customer Step]),
+			    "Base year", [Base Revenue],
+			    "New customers", [New Customer Revenue Change],
+			    "Returning customers", [Returning Customer Revenue Change],
+			    [Revenue]
+			)
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 4 Base year comparison
+		lineageTag: 45c04271-4271-56de-a8af-5139df830b02
+
+	/// Change from selling more or fewer units, at the average base-year price.
+	measure 'Volume Effect' = ([Units] - [Base Units]) * DIVIDE([Base Revenue], [Base Units])
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 5 Price-volume-mix
+		lineageTag: 568447e4-88c7-58fb-80e9-ff547a846a09
+
+	/// Change from net price per product, for products sold in both years.
+	measure 'Price Effect' =
+			SUMX(
+			    VALUES('Product'[ProductKey]),
+			    VAR UnitsNow = [Units]
+			    VAR UnitsBase = [Base Units]
+			    RETURN
+			        IF(
+			            UnitsNow > 0 && UnitsBase > 0,
+			            UnitsNow * (DIVIDE([Revenue], UnitsNow) - DIVIDE([Base Revenue], UnitsBase))
+			        )
+			)
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 5 Price-volume-mix
+		lineageTag: 41341b50-40e2-5c84-a649-f03550389e58
+
+	/// Remaining change: shift between cheaper and pricier products, including products added or dropped.
+	measure 'Mix Effect' = [Revenue Change] - [Volume Effect] - [Price Effect]
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 5 Price-volume-mix
+		lineageTag: 9b52c611-e98b-5fd4-9739-56477e89b0ae
+
+	/// Value of each waterfall step; the steps add up to current revenue.
+	measure 'Bridge Value' =
+			SWITCH(
+			    SELECTEDVALUE(Bridge[Step]),
+			    "Base year", [Base Revenue],
+			    "Volume", [Volume Effect],
+			    "Price", [Price Effect],
+			    "Mix", [Mix Effect],
+			    [Revenue]
+			)
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 5 Price-volume-mix
+		lineageTag: 1b1c8043-1e8e-5b02-a101-ab7270fa4602
+
+	/// KPI subtitle: Revenue vs. the prior year.
+	measure 'Revenue Label' =
+			VAR Change = DIVIDE([Revenue] - [Revenue PY], [Revenue PY])
+			RETURN
+			    IF(
+			        ISBLANK(Change),
+			        "No prior year",
+			        IF(Change >= 0, "▲ ", "▼ ") & FORMAT(ABS(Change), "0.0%", "en-US") & " vs. prior year"
+			    )
+		displayFolder: 6 Report texts
+		lineageTag: ee0fdd48-151c-5242-b42f-4e89a3614ebb
+
+	/// KPI subtitle color for Revenue.
+	measure 'Revenue Color' = IF([Revenue] >= [Revenue PY], "#1A7F37", "#C62828")
+		displayFolder: 6 Report texts
+		lineageTag: 33483027-d12d-5fd6-ac76-5d12f2fa8913
+
+	/// KPI subtitle: Gross Profit vs. the prior year.
+	measure 'Gross Profit Label' =
+			VAR Change = DIVIDE([Gross Profit] - [Gross Profit PY], [Gross Profit PY])
+			RETURN
+			    IF(
+			        ISBLANK(Change),
+			        "No prior year",
+			        IF(Change >= 0, "▲ ", "▼ ") & FORMAT(ABS(Change), "0.0%", "en-US") & " vs. prior year"
+			    )
+		displayFolder: 6 Report texts
+		lineageTag: 3468d790-6ced-51e4-ae3b-8a722c611eea
+
+	/// KPI subtitle color for Gross Profit.
+	measure 'Gross Profit Color' = IF([Gross Profit] >= [Gross Profit PY], "#1A7F37", "#C62828")
+		displayFolder: 6 Report texts
+		lineageTag: b9cdd585-34f5-5263-bc22-562de2dd14a8
+
+	/// KPI subtitle: New Customers vs. the prior year.
+	measure 'New Customers Label' =
+			VAR Change = DIVIDE([New Customers] - [New Customers PY], [New Customers PY])
+			RETURN
+			    IF(
+			        ISBLANK(Change),
+			        "No prior year",
+			        IF(Change >= 0, "▲ ", "▼ ") & FORMAT(ABS(Change), "0.0%", "en-US") & " vs. prior year"
+			    )
+		displayFolder: 6 Report texts
+		lineageTag: 6c4057c4-8048-5569-abc2-a3cf6952b58d
+
+	/// KPI subtitle color for New Customers.
+	measure 'New Customers Color' = IF([New Customers] >= [New Customers PY], "#1A7F37", "#C62828")
+		displayFolder: 6 Report texts
+		lineageTag: 00a14b9a-20c5-5566-a615-0864e9d9d711
+
+	/// KPI subtitle: Average Order Value vs. the prior year.
+	measure 'Average Order Value Label' =
+			VAR Change = DIVIDE([Average Order Value] - [Average Order Value PY], [Average Order Value PY])
+			RETURN
+			    IF(
+			        ISBLANK(Change),
+			        "No prior year",
+			        IF(Change >= 0, "▲ ", "▼ ") & FORMAT(ABS(Change), "0.0%", "en-US") & " vs. prior year"
+			    )
+		displayFolder: 6 Report texts
+		lineageTag: 50e2ecb5-4e87-5111-ac7b-25ed0221f9bd
+
+	/// KPI subtitle color for Average Order Value.
+	measure 'Average Order Value Color' = IF([Average Order Value] >= [Average Order Value PY], "#1A7F37", "#C62828")
+		displayFolder: 6 Report texts
+		lineageTag: 0aa7f49c-d770-5496-aeef-cacf75da860d
+
+	/// KPI subtitle: gross margin vs. the prior year in percentage points.
+	measure 'Gross Margin Label' =
+			VAR Points = ([Gross Margin %] - [Gross Margin % PY]) * 100
+			RETURN
+			    IF(
+			        ISBLANK([Gross Margin % PY]),
+			        "No prior year",
+			        FORMAT(Points, "+0.0;-0.0;0.0", "en-US") & " points vs. prior year"
+			    )
+		displayFolder: 6 Report texts
+		lineageTag: 4cbe642b-489e-5f56-bf83-21dab273fec7
+
+	/// Text color for revenue change: green up, red down.
+	measure 'Change Color' = IF([Revenue Change] >= 0, "#1A7F37", "#C62828")
+		displayFolder: 6 Report texts
+		lineageTag: 20a38d2d-2394-5b0e-b8e9-b15a07787359
+
+	/// Headline of the Overview page.
+	measure 'Headline Overview' =
+			VAR ThisYear = MAX('Date'[Year])
+			VAR Change = [Revenue YoY %]
+			RETURN
+			    "Revenue was " & FORMAT([Revenue] / 1000000, "$0.0", "en-US") & "M in " & ThisYear
+			        & IF(
+			            ISBLANK(Change),
+			            ".",
+			            ", " & FORMAT(ABS(Change), "0.0%", "en-US") & IF(Change >= 0, " more", " less") & " than in " & (ThisYear - 1) & "."
+			        )
+			        & " Gross margin was " & FORMAT([Gross Margin %], "0.0%", "en-US") & "."
+		displayFolder: 6 Report texts
+		lineageTag: 9bc3590e-1919-5eee-8a4f-fd9ab4fbcfbe
+
+	/// Headline of the What changed page.
+	measure 'Headline Change' =
+			VAR Money = "+$0.0;-$0.0;$0.0"
+			RETURN
+			    "Revenue vs. " & [Selected Base Year] & ": " & FORMAT([Revenue Change] / 1000000, Money, "en-US") & "M (new customers "
+			        & FORMAT([New Customer Revenue Change] / 1000000, Money, "en-US") & "M, returning "
+			        & FORMAT([Returning Customer Revenue Change] / 1000000, Money, "en-US") & "M)"
+		displayFolder: 6 Report texts
+		lineageTag: dced3f0b-0eb5-54d1-84d5-e77dfa6d6704
+
+	/// Headline of the Products page.
+	measure 'Headline Products' =
+			VAR ProductsA = CALCULATE([Product Count], 'Product'[ABC Class] = "A")
+			VAR ProfitA = CALCULATE([Gross Profit], 'Product'[ABC Class] = "A")
+			RETURN
+			    FORMAT(DIVIDE(ProductsA, [Product Count]), "0%", "en-US") & " of the products (class A) earned "
+			        & FORMAT(DIVIDE(ProfitA, [Gross Profit]), "0%", "en-US") & " of gross profit in " & MAX('Date'[Year]) & "."
+		displayFolder: 6 Report texts
+		lineageTag: 22288d44-9b2f-5bf8-93e8-6b4549663fba
+
+	/// Headline of the Customers and channels page.
+	measure 'Headline Customers' =
+			VAR Online = CALCULATE([Revenue YoY %], KEEPFILTERS(Store[Channel] = "Online"))
+			VAR Stores = CALCULATE([Revenue YoY %], KEEPFILTERS(Store[Channel] = "Store"))
+			VAR Style = "+0.0%;-0.0%;0.0%"
+			RETURN
+			    "Revenue vs. prior year: online " & IF(ISBLANK(Online), "n/a", FORMAT(Online, Style, "en-US"))
+			        & ", stores " & IF(ISBLANK(Stores), "n/a", FORMAT(Stores, Style, "en-US")) & "."
+		displayFolder: 6 Report texts
+		lineageTag: 850e1055-2354-51ca-961e-da8cb088ed80
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 1bc54323-c0c8-515f-a735-98c6f7474c6f
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+		annotation SummarizationSetBy = User
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Placeholder = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

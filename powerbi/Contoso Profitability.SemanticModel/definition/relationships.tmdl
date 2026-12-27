@@ -1,0 +1,21 @@
+relationship 0c2fcc35-4e5c-5c2c-a4fb-2b5f6540d48b
+	fromColumn: Sales.'Order Date'
+	toColumn: Date.Date
+
+relationship eb9885db-7991-5ff3-bd66-ab655eb72c28
+	isActive: false
+	fromColumn: Sales.'Delivery Date'
+	toColumn: Date.Date
+
+relationship 9a09a4aa-62ac-54ef-8c9a-1848bcac2efe
+	fromColumn: Sales.ProductKey
+	toColumn: Product.ProductKey
+
+relationship 8ef3a95e-cfb1-54a9-8b21-3775c04cf09b
+	fromColumn: Sales.CustomerKey
+	toColumn: Customer.CustomerKey
+
+relationship da18f6c0-0e1a-51c1-9d74-908b758e0cee
+	fromColumn: Sales.StoreKey
+	toColumn: Store.StoreKey
+

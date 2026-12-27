@@ -1,0 +1,36 @@
+/// Disconnected table: steps of the price-volume-mix waterfall.
+table Bridge
+	lineageTag: d9164e89-d572-51b4-80a0-1590dd920579
+
+	column Step
+		dataType: string
+		lineageTag: d89e552d-4acb-5d2c-b28b-ea2a16dcc504
+		summarizeBy: none
+		sourceColumn: Step
+		sortByColumn: 'Step Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Step Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4c219ab5-8575-542f-afd4-d81b9a8e955b
+		summarizeBy: none
+		sourceColumn: Step Order
+
+		annotation SummarizationSetBy = User
+
+	partition Bridge = m
+		mode: import
+		source =
+				let
+				    Steps = #table(
+				        type table [Step = text, Step Order = Int64.Type],
+				        {{"Base year", 1}, {"Volume", 2}, {"Price", 3}, {"Mix", 4}}
+				    )
+				in
+				    Steps
+
+	annotation PBI_ResultType = Table
+

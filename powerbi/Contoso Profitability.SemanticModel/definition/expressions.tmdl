@@ -1,0 +1,6 @@
+/// Folder that holds the CSV files. Must end with a backslash.
+expression DataFolder = "C:\contoso-profitability-analysis\data\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 2ccf9d58-724a-5257-8381-fb9a7abe6d51
+
+	annotation PBI_ResultType = Text
+

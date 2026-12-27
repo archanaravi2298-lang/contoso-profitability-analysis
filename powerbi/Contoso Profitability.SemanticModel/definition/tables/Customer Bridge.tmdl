@@ -1,0 +1,36 @@
+/// Disconnected table: steps of the customer waterfall.
+table 'Customer Bridge'
+	lineageTag: 638fda1e-c2b1-567b-a873-eb21246b5199
+
+	column 'Customer Step'
+		dataType: string
+		lineageTag: 1660333f-c1b0-519a-ad79-4e482fdf4296
+		summarizeBy: none
+		sourceColumn: Customer Step
+		sortByColumn: 'Customer Step Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Customer Step Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1edee581-3340-5637-ae35-f69250f4ed04
+		summarizeBy: none
+		sourceColumn: Customer Step Order
+
+		annotation SummarizationSetBy = User
+
+	partition 'Customer Bridge' = m
+		mode: import
+		source =
+				let
+				    Steps = #table(
+				        type table [Customer Step = text, Customer Step Order = Int64.Type],
+				        {{"Base year", 1}, {"New customers", 2}, {"Returning customers", 3}}
+				    )
+				in
+				    Steps
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,61 @@
+/// Store dimension: physical stores plus the online channel.
+table Store
+	lineageTag: a9324bdf-1982-5972-9098-f1697b3b794a
+
+	column StoreKey
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 80bdafe7-8cfe-5a9c-bebe-61397c19ddae
+		summarizeBy: none
+		sourceColumn: StoreKey
+
+		annotation SummarizationSetBy = User
+
+	column Store
+		dataType: string
+		lineageTag: 5f74e9f8-7e06-5e34-b332-055cd4c91082
+		summarizeBy: none
+		sourceColumn: Store
+
+		annotation SummarizationSetBy = User
+
+	column Channel
+		dataType: string
+		lineageTag: fccd3228-c353-5f5d-b6e8-156499bfbc1d
+		summarizeBy: none
+		sourceColumn: Channel
+
+		annotation SummarizationSetBy = User
+
+	column 'Store Country'
+		dataType: string
+		lineageTag: b7222dd0-7044-5a9c-b9f9-b807dbb9f5cb
+		summarizeBy: none
+		sourceColumn: Store Country
+
+		annotation SummarizationSetBy = User
+
+	partition Store = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Store.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    // en-US keeps decimals and dates correct on any PC language setting
+				    Typed = Table.TransformColumnTypes(
+				        Headers,
+				        {
+				            {"StoreKey", Int64.Type},
+				            {"Store", type text},
+				            {"Channel", type text},
+				            {"Store Country", type text}
+				        },
+				        "en-US"
+				    )
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,147 @@
+/// Fact table: one row per order line. Columns are hidden; use the measures.
+table Sales
+	lineageTag: e454e656-811c-5747-b8a7-d219f1b0de35
+
+	column 'Order Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a93990fe-dada-5d83-96e2-bfac69a46bc0
+		summarizeBy: none
+		sourceColumn: Order Key
+
+		annotation SummarizationSetBy = User
+
+	column 'Line Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 08bc9155-5843-5ba7-b817-329c45d1c0c2
+		summarizeBy: none
+		sourceColumn: Line Number
+
+		annotation SummarizationSetBy = User
+
+	column 'Order Date'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 9d505663-d4dd-511b-882d-0cd5a8e238d2
+		summarizeBy: none
+		sourceColumn: Order Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Delivery Date'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: f6e558ef-c5e1-51fe-bd29-f4599e78024a
+		summarizeBy: none
+		sourceColumn: Delivery Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 25e937cf-1dea-5297-adb6-f65271f52b61
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = User
+
+	column StoreKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 741fa812-1119-50bc-b02a-dcba1b75f8fa
+		summarizeBy: none
+		sourceColumn: StoreKey
+
+		annotation SummarizationSetBy = User
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 61d16abd-c0f4-52b2-9fe2-217d63a29a4e
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = User
+
+	column Quantity
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4fcfbb43-99d8-52f7-8c0d-6052724e16b1
+		summarizeBy: none
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = User
+
+	column 'List Price'
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 1ce7e49a-a532-5efa-b909-5b21094d87cb
+		summarizeBy: none
+		sourceColumn: List Price
+
+		annotation SummarizationSetBy = User
+
+	column 'Net Price'
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 7a1f038c-e0c6-59aa-ab46-2bfc3224c400
+		summarizeBy: none
+		sourceColumn: Net Price
+
+		annotation SummarizationSetBy = User
+
+	column 'Unit Cost'
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 3e70355f-3cbc-5663-8155-eda1fa5d4625
+		summarizeBy: none
+		sourceColumn: Unit Cost
+
+		annotation SummarizationSetBy = User
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Sales.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    // en-US keeps decimals and dates correct on any PC language setting
+				    Typed = Table.TransformColumnTypes(
+				        Headers,
+				        {
+				            {"Order Key", Int64.Type},
+				            {"Line Number", Int64.Type},
+				            {"Order Date", type date},
+				            {"Delivery Date", type date},
+				            {"CustomerKey", Int64.Type},
+				            {"StoreKey", Int64.Type},
+				            {"ProductKey", Int64.Type},
+				            {"Quantity", Int64.Type},
+				            {"List Price", type number},
+				            {"Net Price", type number},
+				            {"Unit Cost", type number}
+				        },
+				        "en-US"
+				    )
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
