@@ -29,7 +29,7 @@ Revenue fell from $43.8M in 2023 to $29.3M in 2025, a drop of $14.6M (33%).
 | Products | Which products earn the profit? |
 | Customers | Who buys, where, and through which channel? |
 
-One-page summary: [project details (PDF)](docs/Contoso_revenue_analysis.pdf)
+
 
 ## Data model
 
